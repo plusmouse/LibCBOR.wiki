@@ -22,3 +22,16 @@ for swaps in patterns:
 f.write(bytes("test = \"", "utf-8") + replaced + bytes("\"",
     "utf-8"))
 ```
+
+Same output, in test2.lua, but using lua:
+```lua
+LibCBOR = loadfile("../LibCBOR/LibCBOR.lua")()
+
+f = io.open("test2.lua", "w+b")
+
+dumped = LibCBOR:Serialize({1})
+
+replaced = dumped:gsub("\\", "\\\\"):gsub("%z", "\\000"):gsub("\a", "\\a"):gsub("\n", "\\n"):gsub("\r", "\\r"):gsub("\"", "\\\"")
+
+f:write("test = \"" .. replaced .. "\"")
+```
